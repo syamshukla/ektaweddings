@@ -1,15 +1,24 @@
 "use client";
 
-import { useActionState } from "react";
-import { EVENT_TYPES } from "@/content/types";
+import { useSearchParams } from "next/navigation";
+import { useActionState, useState } from "react";
+import {
+  applyServiceRules,
+  fieldErrorsOf,
+  inquiryFromFormData,
+  serviceNameForKey,
+  valuesFromFormData,
+  HEARD_FROM,
+  INQUIRY_EVENTS,
+  SERVICE_GROUPS,
+} from "@/lib/inquiry";
 import { submitInquiry, type InquiryState } from "./actions";
-
-const EVENTS = ["Full weekend", ...EVENT_TYPES];
-const SERVICES = ["Curated Media", "Draping", "Styling"];
-const HEARD_FROM = ["Instagram", "A friend or family member", "A vendor", "Google", "Other"];
 
 const input =
   "w-full border-0 border-b border-line bg-transparent px-0 py-3 text-lg outline-none transition-colors placeholder:text-muted/60 focus:border-ink";
+
+const chip =
+  "inline-block rounded-full border border-line px-4 py-1.5 text-sm text-muted transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink hover:border-ink";
 
 function Field({ label, name, error, children }: { label: string; name: string; error?: string; children: React.ReactNode }) {
   return (
@@ -29,9 +38,7 @@ function Checks({ legend, name, options, checked = [] }: { legend: string; name:
         {options.map((o) => (
           <label key={o} className="cursor-pointer">
             <input type="checkbox" name={name} value={o} defaultChecked={checked.includes(o)} className="peer sr-only" />
-            <span className="inline-block rounded-full border border-line px-4 py-1.5 text-sm text-muted transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink hover:border-ink">
-              {o}
-            </span>
+            <span className={chip}>{o}</span>
           </label>
         ))}
       </div>
@@ -39,11 +46,59 @@ function Checks({ legend, name, options, checked = [] }: { legend: string; name:
   );
 }
 
+/* Services are controlled, because picking an add-on also picks On-Site Styling. */
+function ServiceChecks({ selected, onToggle }: { selected: string[]; onToggle: (name: string, checked: boolean) => void }) {
+  return (
+    <fieldset>
+      <legend className="eyebrow">Services</legend>
+      <div className="mt-5 flex flex-col gap-5">
+        {SERVICE_GROUPS.map((group) => (
+          <div key={group.brand} className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+            <p className="w-36 shrink-0 text-sm text-muted">{group.brand}</p>
+            <div className="flex flex-wrap gap-2">
+              {group.options.map((o) => (
+                <label key={o} className="cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="services"
+                    value={o}
+                    checked={selected.includes(o)}
+                    onChange={(e) => onToggle(o, e.target.checked)}
+                    className="peer sr-only"
+                  />
+                  <span className={chip}>{o}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/* Validates with the shared schema first, so obvious mistakes never need a round trip. */
+async function validateThenSubmit(prev: InquiryState, fd: FormData): Promise<InquiryState> {
+  const parsed = inquiryFromFormData(fd);
+  if (!parsed.success) {
+    return { status: "error", fieldErrors: fieldErrorsOf(parsed.error), values: valuesFromFormData(fd) };
+  }
+  return submitInquiry(prev, fd);
+}
+
 export function InquiryForm() {
-  const [state, action, pending] = useActionState<InquiryState, FormData>(submitInquiry, { status: "idle" });
+  const [state, action, pending] = useActionState<InquiryState, FormData>(validateThenSubmit, { status: "idle" });
   const fe = state.fieldErrors ?? {};
   const v = (k: string) => (typeof state.values?.[k] === "string" ? (state.values[k] as string) : undefined);
   const list = (k: string) => (Array.isArray(state.values?.[k]) ? (state.values[k] as string[]) : []);
+
+  // A service page's button arrives as /inquire?service=<key>.
+  const preselected = serviceNameForKey(useSearchParams().get("service"));
+  const [servicesPicked, setServicesPicked] = useState<string[]>(
+    preselected ? applyServiceRules([], preselected, true) : [],
+  );
+  const toggleService = (name: string, checked: boolean) =>
+    setServicesPicked((prev) => applyServiceRules(prev, name, checked));
 
   if (state.status === "success") {
     return (
@@ -74,13 +129,13 @@ export function InquiryForm() {
         <Field label="Event date" name="date">
           <input id="date" name="date" defaultValue={v("date")} type="date" className={input} />
         </Field>
-        <Field label="Location / venue" name="location">
+        <Field label="City / venue" name="location">
           <input id="location" name="location" defaultValue={v("location")} className={input} placeholder="City or venue" />
         </Field>
       </div>
 
-      <Checks legend="Events" name="events" options={EVENTS} checked={list("events")} />
-      <Checks legend="Services" name="services" options={SERVICES} checked={list("services")} />
+      <Checks legend="Events" name="events" options={INQUIRY_EVENTS} checked={list("events")} />
+      <ServiceChecks selected={servicesPicked} onToggle={toggleService} />
 
       <Field label="Message *" name="message" error={fe.message}>
         <textarea

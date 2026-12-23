@@ -1,26 +1,17 @@
 import type { TeamMember } from "./types";
 
-/* Put headshots in /public/media/team/ and set photo.src, e.g. "/media/team/name.jpg". */
+/* Put portraits in /public/media/team/ and set photo.src, e.g. "/media/team/anand.jpg". */
 export const team: TeamMember[] = [
   {
-    name: "Team member",
-    role: "Role",
-    bio: "Bio goes here.",
-    photo: { kind: "image", alt: "Portrait", aspect: "portrait" },
-    instagram: "",
+    name: "Anand",
+    role: "Founder and creative director, Ekta Weddings",
+    bio: "Leads styling, draping and event design, and creatively directs Ekta Media.",
+    photo: { kind: "image", alt: "Portrait of Anand", aspect: "portrait" },
   },
   {
-    name: "Team member",
-    role: "Role",
-    bio: "Bio goes here.",
-    photo: { kind: "image", alt: "Portrait", aspect: "portrait" },
-    instagram: "",
-  },
-  {
-    name: "Team member",
-    role: "Role",
-    bio: "Bio goes here.",
-    photo: { kind: "image", alt: "Portrait", aspect: "portrait" },
-    instagram: "",
+    name: "Syam",
+    role: "Partner, Ekta Media",
+    bio: "Leads filming for the Wedding Campaign.",
+    photo: { kind: "image", alt: "Portrait of Syam", aspect: "portrait" },
   },
 ];

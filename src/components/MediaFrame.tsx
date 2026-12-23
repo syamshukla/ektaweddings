@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AutoVideo } from "./AutoVideo";
 import type { Aspect, Media } from "@/content/types";
 
 export const aspectClass: Record<Aspect, string> = {
@@ -38,16 +39,11 @@ export function MediaFrame({ media, sizes = "100vw", priority, className, fill }
   if (media.kind === "video") {
     return (
       <div className={frame}>
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
+        <AutoVideo
           src={media.src}
           poster={media.poster || undefined}
-          autoPlay
-          muted
-          loop
-          playsInline
+          label={media.alt}
           preload={priority ? "auto" : "metadata"}
-          aria-label={media.alt}
         />
       </div>
     );

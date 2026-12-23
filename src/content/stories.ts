@@ -16,7 +16,7 @@ export const stories: Story[] = [
     coverage: "weekend",
     events: ["Haldi", "Mehndi", "Sangeet", "Baraat", "Ceremony", "Reception"],
     treatment: "cinematic",
-    services: ["media", "draping", "styling"],
+    services: ["on-site-styling", "wedding-campaign"],
     intro: ["Sample weekend story. Replace or delete."],
     hero: { kind: "video", alt: "Sample", aspect: "wide" },
     gallery: [
@@ -37,7 +37,7 @@ export const stories: Story[] = [
     coverage: "weekend",
     events: ["Mehndi", "Garba", "Ceremony"],
     treatment: "bright",
-    services: ["media", "styling"],
+    services: ["on-site-styling", "wedding-campaign"],
     intro: ["Sample weekend story. Replace or delete."],
     hero: { kind: "image", alt: "Sample", aspect: "landscape" },
     gallery: [
@@ -58,7 +58,7 @@ export const stories: Story[] = [
     coverage: "shoot",
     events: ["Engagement"],
     treatment: "editorial",
-    services: ["media", "styling"],
+    services: ["on-site-styling", "wedding-campaign"],
     intro: ["Sample shoot story. Replace or delete."],
     hero: { kind: "image", alt: "Sample", aspect: "landscape" },
     gallery: [

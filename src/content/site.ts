@@ -2,8 +2,9 @@ import type { Media } from "./types";
 
 export const site = {
   name: "Ekta Weddings",
-  tagline: "Curated wedding media, draping & styling",
-  description: "Curated wedding media, draping and styling.",
+  tagline: "Creative direction & styling for South Asian weddings",
+  description:
+    "Ekta Weddings is creative direction and styling for South Asian weddings, with photo and video by Ekta Media.",
   instagram: {
     handle: "ektaweddings",
     url: "https://www.instagram.com/ektaweddings/",
@@ -12,6 +13,13 @@ export const site = {
   email: "",
   /** Used for sitemap + social cards. Set NEXT_PUBLIC_SITE_URL once a domain is live. */
   url: resolveSiteUrl(),
+
+  /** Home page hero. Drop a file in /public/media/ and set src. */
+  heroImage: {
+    kind: "image",
+    alt: "Adjusting a drape during portraits",
+    aspect: "wide",
+  } as Media,
 };
 
 /* Accepts "example.com" or "https://example.com"; empty values fall through to Vercel's URL, then localhost. */
@@ -29,14 +37,3 @@ function resolveSiteUrl() {
     return "http://localhost:3000";
   }
 }
-
-/*
-  Hand-picked Instagram posts for the home page strip.
-  Paste the post/reel link and drop a still into /public/media/instagram/.
-*/
-export const instagramPicks: { url: string; media: Media }[] = [
-  { url: site.instagram.url, media: { kind: "image", alt: "Instagram post", aspect: "portrait" } },
-  { url: site.instagram.url, media: { kind: "image", alt: "Instagram post", aspect: "portrait" } },
-  { url: site.instagram.url, media: { kind: "image", alt: "Instagram post", aspect: "portrait" } },
-  { url: site.instagram.url, media: { kind: "image", alt: "Instagram post", aspect: "portrait" } },
-];

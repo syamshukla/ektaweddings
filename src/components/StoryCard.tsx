@@ -4,10 +4,15 @@ import { COVERAGE } from "@/content/types";
 import { MediaFrame } from "./MediaFrame";
 
 export function StoryCard({ story, priority }: { story: Story; priority?: boolean }) {
-  const cover = { ...story.hero, aspect: "portrait" as const };
-  const coverMedia = story.hero.kind === "video" && story.hero.poster
-    ? { ...cover, kind: "image" as const, src: story.hero.poster }
-    : cover;
+  // Cards always show a still: the hero image, else the video poster,
+  // else the first gallery image, else a placeholder frame.
+  const still =
+    story.hero.kind === "image"
+      ? story.hero
+      : story.hero.poster
+        ? { ...story.hero, kind: "image" as const, src: story.hero.poster }
+        : (story.gallery.find((m) => m.kind === "image" && m.src) ?? story.hero);
+  const coverMedia = { ...still, kind: "image" as const, aspect: "portrait" as const };
 
   return (
     <Link href={`/work/${story.slug}`} className="group block">

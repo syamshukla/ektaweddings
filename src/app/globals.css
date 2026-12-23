@@ -11,7 +11,7 @@
   --ink: #1b1816;
   --muted: #6e655c;
   --line: #e3dbcf;
-  --accent: #8c6a3f;
+  --accent: #7d5d34;
   --placeholder-a: #e9e1d4;
   --placeholder-b: #d9cdbb;
 }
@@ -107,7 +107,7 @@ body {
     --ink: #2a2522;
     --muted: #8a8076;
     --line: #efe9e0;
-    --accent: #b08d57;
+    --accent: #8c6a3f;
     --placeholder-a: #f6efe4;
     --placeholder-b: #efe2cf;
     background: var(--bg);

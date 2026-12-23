@@ -34,8 +34,22 @@ export const TREATMENTS = {
 } as const;
 export type Treatment = keyof typeof TREATMENTS;
 
-export const SERVICE_KEYS = ["media", "draping", "styling", "planning"] as const;
+/* Services, grouped by brand. Ekta Media sits under Ekta Weddings. */
+export const SERVICE_KEYS = [
+  "on-site-styling",
+  "outfit-styling",
+  "event-design",
+  "wedding-campaign",
+  "engagement-shoot",
+  "content-creation",
+] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
+
+export const BRANDS = {
+  weddings: "Ekta Weddings",
+  media: "Ekta Media",
+} as const;
+export type Brand = keyof typeof BRANDS;
 
 export type Aspect = "portrait" | "landscape" | "square" | "wide";
 
@@ -85,8 +99,17 @@ export type TeamMember = {
 
 export type Service = {
   key: ServiceKey;
+  brand: Brand;
   name: string;
+  /** One or two sentences shown under the name. */
   summary: string;
-  status: "available" | "coming-soon";
+  /** Bullets. A label turns the bullet into "Label: text". */
+  details?: { label?: string; text: string }[];
+  /** Single line under the bullets, e.g. what is included. */
+  note?: string;
+  /** Call to action wording; links to /inquire with this service preselected. */
+  cta: string;
+  /** Add-ons can only be booked alongside On-Site Styling. */
+  addOn?: boolean;
   image: Media;
 };

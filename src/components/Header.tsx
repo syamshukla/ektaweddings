@@ -6,8 +6,8 @@ import { useState } from "react";
 import { Wordmark } from "./Wordmark";
 
 const links = [
-  { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
+  { href: "/media", label: "Ekta Media" },
   { href: "/about", label: "About" },
 ];
 
@@ -27,6 +27,7 @@ export function Header({ treatments }: { treatments: Record<string, string> }) {
             <Link
               key={l.href}
               href={l.href}
+              aria-current={pathname.startsWith(l.href) ? "page" : undefined}
               className={`eyebrow transition-colors hover:text-ink ${pathname.startsWith(l.href) ? "text-ink!" : ""}`}
             >
               {l.label}

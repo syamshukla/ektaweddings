@@ -1,34 +1,93 @@
 import type { Service } from "./types";
 
+/*
+  On-Site Styling can be booked on its own; the other two Ekta Weddings
+  services are add-ons to it. Every Ekta Media service stands alone.
+*/
 export const services: Service[] = [
   {
-    key: "media",
-    name: "Curated Media",
-    summary: "Photo and film, edited to fit the event.",
-    status: "available",
-    image: { kind: "image", alt: "Curated media", aspect: "portrait" },
+    key: "on-site-styling",
+    brand: "weddings",
+    name: "On-Site Styling",
+    summary:
+      "We're with you on the day so every look sits the way it should, in person and in every frame. It includes all draping and styling for the bride, and finishing help for the groom.",
+    details: [
+      { label: "Before you dress", text: "Every bride and groom look is steamed and laid out, ready to wear." },
+      {
+        label: "Getting ready",
+        text: "Saree, lehenga and dupatta draping and jewelry for the bride. Dupatta, safa and jewelry for the groom.",
+      },
+      {
+        label: "During portraits",
+        text: "We work with your photo and video team, adjusting outfit, drape and jewelry between shots.",
+      },
+    ],
+    cta: "Inquire about On-Site Styling",
+    image: { kind: "image", alt: "On-site styling during portraits", aspect: "portrait" },
   },
   {
-    key: "draping",
-    name: "Draping",
-    summary: "Saree and dupatta draping for the bride and family.",
-    status: "available",
-    image: { kind: "image", alt: "Draping", aspect: "portrait" },
+    key: "outfit-styling",
+    brand: "weddings",
+    name: "Outfit Styling & Sourcing",
+    summary:
+      "We help the bride and groom choose and source what they'll wear, then bring the whole look together across every event.",
+    note: "Outfits, jewelry, and direction for hair and makeup looks.",
+    cta: "Add outfit styling",
+    addOn: true,
+    image: { kind: "image", alt: "Outfit styling and sourcing", aspect: "portrait" },
   },
   {
-    key: "styling",
-    name: "Styling",
-    summary: "Outfits, jewellery and scene styling.",
-    status: "available",
-    image: { kind: "image", alt: "Styling", aspect: "portrait" },
+    key: "event-design",
+    brand: "weddings",
+    name: "Event Design",
+    summary:
+      "We set the theme and moodboard for each event, then carry it through the decor, so your outfits belong in the room.",
+    note: "Theme, moodboards, decor, florals and stationery.",
+    cta: "Add event design",
+    addOn: true,
+    image: { kind: "image", alt: "Event design", aspect: "portrait" },
   },
   {
-    key: "planning",
-    name: "Full Planning",
-    summary: "The whole wedding, planned in house.",
-    status: "coming-soon",
-    image: { kind: "image", alt: "Planning", aspect: "portrait" },
+    key: "wedding-campaign",
+    brand: "media",
+    name: "The Wedding Campaign",
+    summary:
+      "Different from your photographer, different from your videographer. We work with you both to build the concept before the wedding, then direct and shoot it on the day.",
+    details: [
+      { text: "Creative direction before and on the day" },
+      { text: "Six finished posts, one of them a postcard-style carousel" },
+      { text: "A gallery of edited clips" },
+      { text: "Posts start arriving two months after the wedding" },
+    ],
+    cta: "Inquire about the Campaign",
+    image: { kind: "image", alt: "The Wedding Campaign", aspect: "portrait" },
+  },
+  {
+    key: "engagement-shoot",
+    brand: "media",
+    name: "Engagement Shoot",
+    summary: "Time together in front of the camera before the wedding begins.",
+    details: [{ text: "A 2.5-hour shoot" }, { text: "Both photo and video" }],
+    cta: "Inquire about a shoot",
+    image: { kind: "image", alt: "Engagement shoot", aspect: "portrait" },
+  },
+  {
+    key: "content-creation",
+    brand: "media",
+    name: "Content Creation",
+    summary: "Your wedding on iPhone, shared as it happens.",
+    details: [
+      { text: "Live story posting" },
+      { text: "Edited Reels and TikToks of your outfits for each event" },
+      { text: "Three trends of your choice" },
+      { text: "Every video in one shared folder" },
+    ],
+    cta: "Inquire about content",
+    image: { kind: "image", alt: "Content creation", aspect: "portrait" },
   },
 ];
+
+export const weddingServices = services.filter((s) => s.brand === "weddings");
+export const mediaServices = services.filter((s) => s.brand === "media");
 
 export const serviceName = (key: string) => services.find((s) => s.key === key)?.name ?? key;

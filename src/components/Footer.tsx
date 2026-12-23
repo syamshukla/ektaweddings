@@ -11,8 +11,8 @@ export function Footer() {
 
         <div className="flex flex-col gap-3 text-sm">
           <p className="eyebrow mb-1">Explore</p>
-          <Link href="/work" className="hover:text-accent">Work</Link>
           <Link href="/services" className="hover:text-accent">Services</Link>
+          <Link href="/media" className="hover:text-accent">Ekta Media</Link>
           <Link href="/about" className="hover:text-accent">About</Link>
           <Link href="/inquire" className="hover:text-accent">Inquire</Link>
         </div>

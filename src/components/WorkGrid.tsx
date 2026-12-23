@@ -1,13 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { Coverage, EventType, Story } from "@/content/types";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import type { Coverage, Story } from "@/content/types";
 import { COVERAGE, EVENT_TYPES } from "@/content/types";
 import { StoryCard } from "./StoryCard";
 
-type Filters = { coverage?: Coverage; event?: EventType };
-
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({
+  active,
+  count,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  count: number;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -17,47 +26,71 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
         active ? "border-ink bg-ink text-bg" : "border-line text-muted hover:border-ink hover:text-ink"
       }`}
     >
-      {children}
+      {children} <span className={active ? "opacity-70" : "opacity-60"}>{count}</span>
     </button>
   );
 }
 
+/* Filters live in the URL (pushed, so Back undoes a filter) and can be shared. */
 export function WorkGrid({ stories }: { stories: Story[] }) {
-  const [f, setF] = useState<Filters>({});
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
 
-  // Only offer filters that match at least one story.
-  const coverages = (Object.keys(COVERAGE) as Coverage[]).filter((k) => stories.some((s) => s.coverage === k));
-  const events = EVENT_TYPES.filter((e) => stories.some((s) => s.events.includes(e)));
+  const coverageParam = params.get("coverage");
+  const eventParam = params.get("event");
+  const coverage = (Object.keys(COVERAGE) as Coverage[]).find((k) => k === coverageParam);
+  const event = EVENT_TYPES.find((e) => e === eventParam);
+
+  const setParam = (key: string, value: string | undefined) => {
+    const next = new URLSearchParams(params.toString());
+    if (value && next.get(key) !== value) next.set(key, value);
+    else next.delete(key);
+    const qs = next.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const shown = useMemo(
     () =>
       stories.filter(
-        (s) =>
-          (!f.coverage || s.coverage === f.coverage) &&
-          (!f.event || s.events.includes(f.event)),
+        (s) => (!coverage || s.coverage === coverage) && (!event || s.events.includes(event)),
       ),
-    [stories, f],
+    [stories, coverage, event],
   );
 
-  const toggle = <K extends keyof Filters>(key: K, value: Filters[K]) =>
-    setF((prev) => ({ ...prev, [key]: prev[key] === value ? undefined : value }));
+  // Counts reflect the other active filter, so a chip never leads to an empty grid.
+  const coverageRow = (Object.keys(COVERAGE) as Coverage[])
+    .map((k) => ({
+      key: k,
+      label: COVERAGE[k],
+      count: stories.filter((s) => s.coverage === k && (!event || s.events.includes(event))).length,
+      active: coverage === k,
+      onClick: () => setParam("coverage", k),
+    }))
+    .filter((c) => c.count > 0 || c.active);
 
-  const rows: { label: string; items: { key: string; label: string; active: boolean; onClick: () => void }[] }[] = [
-    { label: "Coverage", items: coverages.map((k) => ({ key: k, label: COVERAGE[k], active: f.coverage === k, onClick: () => toggle("coverage", k) })) },
-    { label: "Event", items: events.map((e) => ({ key: e, label: e, active: f.event === e, onClick: () => toggle("event", e) })) },
-  ];
+  const eventRow = EVENT_TYPES.map((e) => ({
+    key: e,
+    label: e,
+    count: stories.filter((s) => s.events.includes(e) && (!coverage || s.coverage === coverage)).length,
+    active: event === e,
+    onClick: () => setParam("event", e),
+  })).filter((c) => c.count > 0 || c.active);
 
-  const anyActive = Boolean(f.coverage || f.event);
+  const anyActive = Boolean(coverage || event);
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
       <div className="flex flex-col gap-5 border-y border-line py-8">
-        {rows.map((row) => (
+        {[
+          { label: "Coverage", items: coverageRow },
+          { label: "Event", items: eventRow },
+        ].map((row) => (
           <div key={row.label} className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
             <p className="eyebrow w-24 shrink-0">{row.label}</p>
             <div className="flex flex-wrap gap-2">
               {row.items.map((it) => (
-                <Chip key={it.key} active={it.active} onClick={it.onClick}>
+                <Chip key={it.key} active={it.active} count={it.count} onClick={it.onClick}>
                   {it.label}
                 </Chip>
               ))}
@@ -69,7 +102,11 @@ export function WorkGrid({ stories }: { stories: Story[] }) {
             {shown.length} {shown.length === 1 ? "story" : "stories"}
           </span>
           {anyActive && (
-            <button type="button" onClick={() => setF({})} className="underline underline-offset-4 hover:text-ink">
+            <button
+              type="button"
+              onClick={() => router.push(pathname, { scroll: false })}
+              className="underline underline-offset-4 hover:text-ink"
+            >
               Clear filters
             </button>
           )}
