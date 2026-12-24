@@ -64,6 +64,8 @@ export type Media = {
   alt: string;
   aspect: Aspect;
   caption?: string;
+  /** Where this file was pulled from. See MEDIA-SOURCES.md before swapping it. */
+  source?: string;
 };
 
 export type Story = {
@@ -117,5 +119,5 @@ export type Service = {
   /** Swipeable set shown instead of `image` when present. */
   gallery?: Media[];
   /** One track looped under the whole gallery. Needs a licence that covers this site. */
-  audio?: { src: string; label: string };
+  audio?: { src: string; label: string; source?: string };
 };

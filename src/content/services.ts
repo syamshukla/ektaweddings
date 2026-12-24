@@ -62,19 +62,18 @@ export const services: Service[] = [
     cta: "Inquire about the Campaign",
     image: { kind: "image", alt: "The Wedding Campaign", aspect: "portrait" },
     /* The postcard carousel, self-hosted so it autoplays and swipes on our own terms. */
-    /*
-      To put a track under the postcards, drop the file in public/media/wedding-campaign/
-      and uncomment the line below. It loops across all eight cards, starts on a tap
-      (browsers never autoplay sound) and stops when the strip scrolls off screen.
-      The licence has to cover this site: Instagram's music library does not.
-    */
-    // audio: { src: "/media/wedding-campaign/postcards.mp3", label: "Postcards soundtrack" },
+    audio: {
+      src: "/media/wedding-campaign/postcards.mp3",
+      label: "Why Do Fools Fall in Love - Frankie Lymon & The Teenagers",
+      source: "https://archive.org/details/78_why-do-fools-fall-in-love_frankie-lymon-the-teenagers-lymon-goldner_gbia0271475a",
+    },
     gallery: [
       {
         kind: "video",
         src: "/media/wedding-campaign/postcard-1.mp4",
         poster: "/media/wedding-campaign/postcard-1.jpg",
         alt: "The couple holding hands on a lawn, the bride in a pastel lehenga",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -82,6 +81,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-2.mp4",
         poster: "/media/wedding-campaign/postcard-2.jpg",
         alt: "Sunrise over the lake",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -89,6 +89,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-3.mp4",
         poster: "/media/wedding-campaign/postcard-3.jpg",
         alt: "The couple in ivory and gold, close together",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -96,6 +97,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-4.mp4",
         poster: "/media/wedding-campaign/postcard-4.jpg",
         alt: "The bride getting ready with family",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -103,6 +105,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-5.mp4",
         poster: "/media/wedding-campaign/postcard-5.jpg",
         alt: "The bride finishing her makeup in full jewelry",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -110,6 +113,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-6.mp4",
         poster: "/media/wedding-campaign/postcard-6.jpg",
         alt: "The bride reaching up to the groom at the water's edge",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -117,6 +121,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-7.mp4",
         poster: "/media/wedding-campaign/postcard-7.jpg",
         alt: "The couple on a dock above the lake at golden hour",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
       {
@@ -124,6 +129,7 @@ export const services: Service[] = [
         src: "/media/wedding-campaign/postcard-8.mp4",
         poster: "/media/wedding-campaign/postcard-8.jpg",
         alt: "The couple walking the lawn above the lake at sunset",
+        source: "https://www.instagram.com/p/DeIM17WkUct/",
         aspect: "widescreen",
       },
     ],
