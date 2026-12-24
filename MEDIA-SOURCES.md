@@ -44,7 +44,8 @@ and expire, so they have to be read fresh each time.
 | Pulled | 24 December 2026 |
 | What | "Why Do Fools Fall in Love" — Frankie Lymon & The Teenagers, 1956 |
 | Transfer | 78rpm digitisation, Apex pressing, via the Internet Archive's Great 78 Project (`georgeblood` collection) |
-| Format | VBR MP3, 128 kbps, 48 kHz, 2 min 25 s, 3.7 MB |
+| Format | VBR MP3, 48 kHz, 2 min 22 s, 3.8 MB |
+| Edit | First 3.504 s removed — 78rpm surface noise before the music starts. Trimmed losslessly at MPEG frame boundaries (146 frames), Xing header repatched. The untrimmed download is in git history. |
 
 **Rights status: not cleared for this site.** Recorded here so it is a deliberate
 choice rather than a forgotten one.

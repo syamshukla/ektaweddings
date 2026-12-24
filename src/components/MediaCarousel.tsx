@@ -82,7 +82,9 @@ export function MediaCarousel({
     });
   }, [index, onScreen, reduced, muted, items]);
 
-  /* The bed keeps playing across slides, and stops once the strip is off screen. */
+  /* The bed keeps playing across slides and stops once the strip is off screen.
+     It is never rewound, so muting and unmuting picks the track back up where
+     it left off rather than starting over. */
   useEffect(() => {
     const el = bed.current;
     if (!el) return;
@@ -90,13 +92,6 @@ export function MediaCarousel({
     else el.pause();
   }, [muted, onScreen]);
 
-  /* Each time sound is switched on, the track starts from the top. */
-  function toggleSound() {
-    setMuted((wasMuted) => {
-      if (wasMuted && bed.current) bed.current.currentTime = 0;
-      return !wasMuted;
-    });
-  }
 
   function goTo(next: number) {
     const el = track.current;
@@ -170,7 +165,7 @@ export function MediaCarousel({
       {hasSound && (
         <button
           type="button"
-          onClick={toggleSound}
+          onClick={() => setMuted((m) => !m)}
           aria-pressed={!muted}
           className="eyebrow absolute right-3 bottom-3 rounded-full bg-bg/80 px-3 py-1.5 text-ink! backdrop-blur-sm"
         >
