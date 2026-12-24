@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MediaFrame } from "@/components/MediaFrame";
+import { ServiceVisual } from "@/components/ServiceVisual";
 import { Reveal } from "@/components/Reveal";
 import { ServiceDetails } from "@/components/ServiceDetails";
 import { InquireBand } from "@/components/InquireBand";
@@ -27,7 +27,7 @@ export default function ServicesPage() {
       {/* On-Site Styling */}
       <section id={lead.key} className="mx-auto max-w-7xl scroll-mt-28 px-5 py-20 md:px-10 md:py-28">
         <Reveal className="grid items-start gap-12 md:grid-cols-2 md:gap-20">
-          <MediaFrame media={lead.image} sizes="(min-width: 768px) 50vw, 100vw" />
+          <ServiceVisual service={lead} sizes="(min-width: 768px) 50vw, 100vw" />
           <div>
             <h2 className="font-serif text-4xl md:text-5xl">{lead.name}</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">{lead.summary}</p>
@@ -44,7 +44,7 @@ export default function ServicesPage() {
             {addOns.map((s, i) => (
               <Reveal key={s.key} delay={i * 120}>
                 <div id={s.key} className="scroll-mt-28">
-                  <MediaFrame media={s.image} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <ServiceVisual service={s} sizes="(min-width: 768px) 50vw, 100vw" />
                   <h3 className="mt-8 font-serif text-3xl md:text-4xl">{s.name}</h3>
                   <p className="mt-4 leading-relaxed text-muted">{s.summary}</p>
                   <ServiceDetails service={s} />

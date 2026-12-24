@@ -7,6 +7,7 @@ export const aspectClass: Record<Aspect, string> = {
   landscape: "aspect-[3/2]",
   square: "aspect-square",
   wide: "aspect-[2.39/1]",
+  widescreen: "aspect-video",
 };
 
 type Props = {

@@ -51,7 +51,7 @@ export const BRANDS = {
 } as const;
 export type Brand = keyof typeof BRANDS;
 
-export type Aspect = "portrait" | "landscape" | "square" | "wide";
+export type Aspect = "portrait" | "landscape" | "square" | "wide" | "widescreen";
 
 export type Media = {
   kind: "image" | "video";
@@ -59,6 +59,8 @@ export type Media = {
   src?: string;
   /** Poster frame for videos. */
   poster?: string;
+  /** True when a video carries an audio track, which puts a sound toggle on carousels. */
+  sound?: boolean;
   alt: string;
   aspect: Aspect;
   caption?: string;
@@ -112,4 +114,6 @@ export type Service = {
   /** Add-ons can only be booked alongside On-Site Styling. */
   addOn?: boolean;
   image: Media;
+  /** Swipeable set shown instead of `image` when present. */
+  gallery?: Media[];
 };

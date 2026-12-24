@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MediaFrame } from "@/components/MediaFrame";
+import { ServiceVisual } from "@/components/ServiceVisual";
 import { Reveal } from "@/components/Reveal";
 import { ServiceDetails } from "@/components/ServiceDetails";
 import { InquireBand } from "@/components/InquireBand";
@@ -29,14 +29,24 @@ export default function MediaPage() {
         <div className="flex flex-col gap-24 md:gap-32">
           {mediaServices.map((s, i) => (
             <Reveal key={s.key}>
-              <div id={s.key} className="grid scroll-mt-28 items-start gap-10 md:grid-cols-2 md:gap-20">
-                <div className={i % 2 ? "md:order-2" : ""}>
-                  <MediaFrame media={s.image} sizes="(min-width: 768px) 50vw, 100vw" />
+              {/*
+                Stacked, this reads heading, summary, visual, then details. Side by
+                side, the text block becomes one column again and the two alternate.
+              */}
+              <div id={s.key} className="grid scroll-mt-28 items-start md:grid-cols-2 md:gap-20">
+                <div
+                  className={`order-3 mt-8 md:order-none md:row-start-1 md:mt-0 ${i % 2 ? "md:col-start-2" : "md:col-start-1"}`}
+                >
+                  <ServiceVisual service={s} sizes="(min-width: 768px) 50vw, 100vw" />
                 </div>
-                <div>
-                  <h2 className="font-serif text-4xl md:text-5xl">{s.name}</h2>
-                  <p className="mt-5 text-lg leading-relaxed text-muted">{s.summary}</p>
-                  <ServiceDetails service={s} />
+                <div
+                  className={`contents md:block md:row-start-1 ${i % 2 ? "md:col-start-1" : "md:col-start-2"}`}
+                >
+                  <h2 className="order-1 font-serif text-4xl md:text-5xl">{s.name}</h2>
+                  <p className="order-2 mt-5 text-lg leading-relaxed text-muted">{s.summary}</p>
+                  <div className="order-4">
+                    <ServiceDetails service={s} />
+                  </div>
                 </div>
               </div>
             </Reveal>
