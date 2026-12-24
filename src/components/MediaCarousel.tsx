@@ -37,12 +37,17 @@ export function MediaCarousel({
   const [index, setIndex] = useState(0);
   const [onScreen, setOnScreen] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const [muted, setMuted] = useState(true);
+  /* Sound is on from the start. No browser will play it before the visitor has
+     interacted with the page, so when the attempt is refused we fall back to
+     silence and try again on their first tap or keypress, wherever it lands. */
+  const [soundOn, setSoundOn] = useState(true);
+  /* True while we are only silent because the browser refused, not because the
+     visitor asked for silence. */
+  const blocked = useRef(false);
+  const controls = useRef<HTMLDivElement>(null);
   /* Plays still owed to the clip the visitor picked, before auto-advance resumes. */
   const playsOwed = useRef(0);
 
-  /* Browsers only autoplay muted, so sound is always opt-in: the first tap
-     is the gesture that lets it start. Offered when there is a track to play. */
   const hasSound = Boolean(audio) || items.some((item) => item.sound);
   const last = items.length - 1;
 
@@ -115,7 +120,7 @@ export function MediaCarousel({
   useEffect(() => {
     videos.current.forEach((video, i) => {
       if (!video) return;
-      video.muted = muted || !items[i]?.sound;
+      video.muted = !soundOn || !items[i]?.sound;
       if (i === index && onScreen && !reduced) {
         void video.play().catch(() => {});
       } else {
@@ -123,17 +128,45 @@ export function MediaCarousel({
         if (i !== index) video.currentTime = 0;
       }
     });
-  }, [index, onScreen, reduced, muted, items]);
+  }, [index, onScreen, reduced, soundOn, items]);
 
   /* The bed keeps playing across slides and stops once the strip is off screen.
      It is never rewound here, so muting and unmuting picks the track back up
-     where it left off rather than starting over. */
+     where it left off rather than starting over. A refused play means the
+     browser wants a gesture first. */
   useEffect(() => {
     const el = bed.current;
     if (!el) return;
-    if (!muted && onScreen) void el.play().catch(() => {});
-    else el.pause();
-  }, [muted, onScreen]);
+    if (soundOn && onScreen) {
+      void el.play().catch(() => {
+        blocked.current = true;
+        setSoundOn(false);
+      });
+    } else {
+      el.pause();
+    }
+  }, [soundOn, onScreen]);
+
+  /* Only silent because the browser said no: the visitor's first tap or keypress
+     anywhere on the page turns it on. Taps on our own controls are left alone,
+     so the button's own click is not fighting this. */
+  useEffect(() => {
+    if (soundOn || !blocked.current) return;
+    const retry = (event: Event) => {
+      if (controls.current?.contains(event.target as Node)) return;
+      blocked.current = false;
+      setSoundOn(true);
+    };
+    const events = ["pointerdown", "keydown"] as const;
+    events.forEach((e) => document.addEventListener(e, retry));
+    return () => events.forEach((e) => document.removeEventListener(e, retry));
+  }, [soundOn]);
+
+  /* Using the button hands the choice to the visitor for good. */
+  function toggleSound() {
+    blocked.current = false;
+    setSoundOn((on) => !on);
+  }
 
   /* A clip finishing either owes the visitor another play or hands over to the
      next one. Past the last one the set starts again and the track goes back to
@@ -243,7 +276,7 @@ export function MediaCarousel({
       {audio && <audio ref={bed} src={audio.src} loop preload="none" aria-label={audio.label} />}
 
       {/* Controls sit under the card, clear of the postcard's own white border. */}
-      <div className="mt-4 flex items-center justify-center gap-1">
+      <div ref={controls} className="mt-4 flex items-center justify-center gap-1">
         {items.map((item, i) => (
           <button
             key={item.src ?? i}
@@ -264,11 +297,11 @@ export function MediaCarousel({
         {hasSound && (
           <button
             type="button"
-            onClick={() => setMuted((m) => !m)}
-            aria-pressed={!muted}
+            onClick={toggleSound}
+            aria-pressed={soundOn}
             className="eyebrow ml-3 rounded-full border border-line px-3 py-1.5 text-muted! transition-colors hover:border-ink hover:text-ink!"
           >
-            {muted ? "Sound on" : "Sound off"}
+            {soundOn ? "Sound off" : "Sound on"}
           </button>
         )}
       </div>
