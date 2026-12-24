@@ -33,7 +33,7 @@ export default function MediaPage() {
                 Stacked, this reads heading, summary, visual, then details. Side by
                 side, the text block becomes one column again and the two alternate.
               */}
-              <div id={s.key} className="grid scroll-mt-28 items-start md:grid-cols-2 md:gap-20">
+              <div id={s.key} className="grid scroll-mt-28 items-start md:grid-cols-2 md:items-center md:gap-20">
                 <div
                   className={`order-3 mt-8 md:order-none md:row-start-1 md:mt-0 ${i % 2 ? "md:col-start-2" : "md:col-start-1"}`}
                 >
