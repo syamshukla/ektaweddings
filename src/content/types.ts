@@ -116,4 +116,6 @@ export type Service = {
   image: Media;
   /** Swipeable set shown instead of `image` when present. */
   gallery?: Media[];
+  /** One track looped under the whole gallery. Needs a licence that covers this site. */
+  audio?: { src: string; label: string };
 };

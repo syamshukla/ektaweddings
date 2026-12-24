@@ -62,6 +62,13 @@ export const services: Service[] = [
     cta: "Inquire about the Campaign",
     image: { kind: "image", alt: "The Wedding Campaign", aspect: "portrait" },
     /* The postcard carousel, self-hosted so it autoplays and swipes on our own terms. */
+    /*
+      To put a track under the postcards, drop the file in public/media/wedding-campaign/
+      and uncomment the line below. It loops across all eight cards, starts on a tap
+      (browsers never autoplay sound) and stops when the strip scrolls off screen.
+      The licence has to cover this site: Instagram's music library does not.
+    */
+    // audio: { src: "/media/wedding-campaign/postcards.mp3", label: "Postcards soundtrack" },
     gallery: [
       {
         kind: "video",

@@ -9,17 +9,27 @@ import type { Media } from "@/content/types";
   muted, looped and without controls, and it pauses once the strip scrolls off
   the page. Visitors who ask for reduced motion get still frames with controls.
 */
-export function MediaCarousel({ items, label }: { items: Media[]; label: string }) {
+export function MediaCarousel({
+  items,
+  label,
+  audio,
+}: {
+  items: Media[];
+  label: string;
+  /** One track looped under the whole set, the way a post carries a song. */
+  audio?: { src: string; label: string };
+}) {
   const track = useRef<HTMLUListElement>(null);
+  const bed = useRef<HTMLAudioElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [onScreen, setOnScreen] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [muted, setMuted] = useState(true);
 
-  /* Autoplay is only allowed muted, so sound is opt-in and only offered
-     when a clip actually carries an audio track. */
-  const hasSound = items.some((item) => item.sound);
+  /* Browsers only autoplay muted, so sound is always opt-in: the first tap
+     is the gesture that lets it start. Offered when there is a track to play. */
+  const hasSound = Boolean(audio) || items.some((item) => item.sound);
 
   /* Which slide is in view. */
   useEffect(() => {
@@ -71,6 +81,22 @@ export function MediaCarousel({ items, label }: { items: Media[]; label: string 
       }
     });
   }, [index, onScreen, reduced, muted, items]);
+
+  /* The bed keeps playing across slides, and stops once the strip is off screen. */
+  useEffect(() => {
+    const el = bed.current;
+    if (!el) return;
+    if (!muted && onScreen) void el.play().catch(() => {});
+    else el.pause();
+  }, [muted, onScreen]);
+
+  /* Each time sound is switched on, the track starts from the top. */
+  function toggleSound() {
+    setMuted((wasMuted) => {
+      if (wasMuted && bed.current) bed.current.currentTime = 0;
+      return !wasMuted;
+    });
+  }
 
   function goTo(next: number) {
     const el = track.current;
@@ -139,10 +165,12 @@ export function MediaCarousel({ items, label }: { items: Media[]; label: string 
         &#8250;
       </button>
 
+      {audio && <audio ref={bed} src={audio.src} loop preload="none" aria-label={audio.label} />}
+
       {hasSound && (
         <button
           type="button"
-          onClick={() => setMuted((m) => !m)}
+          onClick={toggleSound}
           aria-pressed={!muted}
           className="eyebrow absolute right-3 bottom-3 rounded-full bg-bg/80 px-3 py-1.5 text-ink! backdrop-blur-sm"
         >
